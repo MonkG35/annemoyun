@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Mom Game - Match-3 Farming Puzzle</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0f7fa;
+            color: #333;
+            text-align: center;
+        }
+        #game-container {
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        #board {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            grid-gap: 5px;
+        }
+        .tile {
+            width: 100%;
+            padding: 30px;
+            text-align: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .tile:hover {
+            background: #cceeff;
+        }
+        #score {
+            font-size: 28px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <h1>Mom Game</h1>
+        <div id="score">Score: 0</div>
+        <div id="board"></div>
+        <button onclick="startGame()">Start Game</button>
+    </div>
+    <script>
+        const boardSize = 8;
+        let board = [];
+        let score = 0;
+
+        function createBoard() {
+            board = [];
+            for (let i = 0; i < boardSize; i++) {
+                let row = [];
+                for (let j = 0; j < boardSize; j++) {
+                    row.push(Math.floor(Math.random() * 5)); // 5 types of tiles
+                }
+                board.push(row);
+            }
+            drawBoard();
+        }
+
+        function drawBoard() {
+            const boardElement = document.getElementById('board');
+            boardElement.innerHTML = '';
+            for (let i = 0; i < board.length; i++) {
+                for (let j = 0; j < board[i].length; j++) {
+                    const tile = document.createElement('div');
+                    tile.classList.add('tile');
+                    tile.innerHTML = board[i][j];
+                    tile.dataset.row = i;
+                    tile.dataset.col = j;
+                    tile.onclick = () => tileClicked(i, j);
+                    boardElement.appendChild(tile);
+                }
+            }
+        }
+
+        function tileClicked(row, col) {
+            // Basic tile click logic
+            // More logic to swap tiles, check for matches, etc. would go here.
+            alert(`Tile clicked:(${row}, ${col})`);
+        }
+
+        function startGame() {
+            score = 0;
+            document.getElementById('score').innerText = 'Score: ' + score;
+            createBoard();
+        }
+    </script>
+</body>
+</html>
